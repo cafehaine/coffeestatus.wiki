@@ -1,2 +1,2 @@
 Settings:
-* blacklist: an array of strings to blacklist. The strings to blacklist are matched to the ones displayed, IE if you have displayed `boot: XX%` but dont want to see boot, then add "blacklist":["boot"]
+* blacklist: an array of strings to blacklist. The strings to blacklist are matched to the ones displayed, IE if you have displayed `boot: XX%` but dont want to see boot, then add `"blacklist":["boot"]`
