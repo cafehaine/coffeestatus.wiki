@@ -1,5 +1,5 @@
-* Home
-* Modules
+* [Home](https://github.com/cafehaine/luastatus/wiki)
+* [Modules](https://github.com/cafehaine/luastatus/wiki/Modules)
   * [clock](https://github.com/cafehaine/luastatus/wiki/clock-module)
   * [df](https://github.com/cafehaine/luastatus/wiki/df-module)
   * [mem](https://github.com/cafehaine/luastatus/wiki/mem-module)
