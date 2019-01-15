@@ -1,7 +1,39 @@
 This module has no settings.
-## Installation:
-You must install the luarocks rock pulseaudio_dbus, and also enable the `module-dbus-protocol` module for pulseaudio.
+## Local Installation (recommended):
+First enable the pulseaudio dbus module by writing the following lines in `~/.config/pulse/default.pa`:
+```ini
+### Load system-wide config
+.include /etc/pulse/default.pa
 
-To enable the module add `pactl load-module module-dbus-protocol` to your .xinitrc or whatever is your de startup file is.
+### DBus protocol, used by coffeestatus
+.ifexists module-dbus-protocol.so
+load-module module-dbus-protocol
+.endif
+```
 
-luastatus will crash if it tries to load the pulse module and the `module-dbus-protocol` is not loaded.
+Then install the luarocks rock using the following command:
+```bash
+luarocks install --local pulseaudio_dbus
+```
+
+Finally make sure that the path set by luarocks is exported before starting coffeestatus. For example you could add the following line to your `~/.xinitrc`:
+```bash
+eval $(luarocks path --bin)
+```
+
+You should now be able to add the pulse module to your coffeestatus config and see it working.
+
+## Global Installation (not recommended):
+First enable the pulseaudio dbus module by adding/uncommenting the following lines config in `/etc/pulse/default.pa`:
+```ini
+.ifexists module-dbus-protocol.so
+load-module module-dbus-protocol
+.endif
+```
+
+Then install the luarocks rock using the following command:
+```bash
+sudo luarocks install pulseaudio_dbus
+```
+
+You should now be able to add the pulse module to your coffeestatus config and see it working.
